@@ -1,14 +1,35 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_1.xsd"
+             version="3.1">
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+    <persistence-unit name="oficinaPU" transaction-type="RESOURCE_LOCAL">
+        <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="CONTROLLER_NAME"
-            prefHeight="400.0" prefWidth="600.0">
+        <!-- Entidades mapeadas do pacote model -->
+        <class>br.com.oficina.model.Cliente</class>
+        <class>br.com.oficina.model.Veiculo</class>
+        <class>br.com.oficina.model.ItemCatalogo</class>
+        <class>br.com.oficina.model.Peca</class>
+        <class>br.com.oficina.model.Servico</class>
+        <class>br.com.oficina.model.OrdemServico</class>
+        <class>br.com.oficina.model.ItemOrdemServico</class>
 
-</AnchorPane>
+        <properties>
+            <!-- Conexão com banco H2 em arquivo local -->
+            <property name="jakarta.persistence.jdbc.driver" value="org.h2.Driver"/>
+            <property name="jakarta.persistence.jdbc.url" value="jdbc:h2:file:./dados/oficina_db;DB_CLOSE_DELAY=-1;AUTO_SERVER=TRUE"/>
+            <property name="jakarta.persistence.jdbc.user" value="sa"/>
+            <property name="jakarta.persistence.jdbc.password" value=""/>
+
+            <!-- Criação/atualização automática das tabelas -->
+            <property name="hibernate.hbm2ddl.auto" value="update"/>
+
+            <!-- Logs SQL no console -->
+            <property name="hibernate.show_sql" value="true"/>
+            <property name="hibernate.format_sql" value="true"/>
+            <property name="hibernate.highlight_sql" value="true"/>
+        </properties>
+    </persistence-unit>
+</persistence>
