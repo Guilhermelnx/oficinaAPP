@@ -3,6 +3,7 @@ package br.com.oficina.dao;
 import jakarta.persistence.EntityManager;
 import java.util.List;
 import java.util.function.Function;
+import br.com.oficina.util.JPAUtil;
 
 public abstract class GenericDAO<T, ID> {
 
