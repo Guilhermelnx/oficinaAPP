@@ -72,8 +72,10 @@ public class ClienteController {
     @FXML
     private void salvarCliente() {
         try {
+            String nomeFormatado = formatarNome(txtNome.getText());
+
             Cliente alvo = (clienteSelecionado != null) ? clienteSelecionado : new Cliente();
-            alvo.setNome(txtNome.getText());
+            alvo.setNome(nomeFormatado);
             alvo.setTelefone(vazioParaNull(txtTelefone.getText()));
             alvo.setCpfCnpj(vazioParaNull(txtCpfCnpj.getText()));
 
@@ -86,6 +88,42 @@ public class ClienteController {
         } catch (Exception e) {
             AlertaUtil.exibirErro("Erro ao salvar", "Não foi possível salvar o cliente: " + e.getMessage());
         }
+    }
+
+    private String formatarNome(String nome) {
+        if (nome == null) {
+            return null;
+        }
+        String limpo = nome.trim().replaceAll("\\s+", " ");
+        if (limpo.isEmpty()) {
+            return "";
+        }
+
+        String[] partes = limpo.toLowerCase().split(" ");
+        StringBuilder resultado = new StringBuilder();
+
+        for (int i = 0; i < partes.length; i++) {
+            String palavra = partes[i];
+            boolean ehConectivo = i > 0 && switch (palavra) {
+                case "da", "de", "do", "das", "dos", "e" -> true;
+                default -> false;
+            };
+
+            if (i > 0) {
+                resultado.append(" ");
+            }
+
+            if (ehConectivo) {
+                resultado.append(palavra);
+            } else {
+                resultado.append(Character.toUpperCase(palavra.charAt(0)));
+                if (palavra.length() > 1) {
+                    resultado.append(palavra.substring(1));
+                }
+            }
+        }
+
+        return resultado.toString();
     }
 
     @FXML
@@ -151,4 +189,5 @@ public class ClienteController {
         String limpo = valor.trim();
         return limpo.isEmpty() ? null : limpo;
     }
+
 }
