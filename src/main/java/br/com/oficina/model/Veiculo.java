@@ -104,22 +104,14 @@ public class Veiculo {
     }
 
     public void setCliente(Cliente cliente) {
-
         if (cliente == null) {
-            throw new IllegalArgumentException(
-                    "O proprietário do veículo é obrigatório."
-            );
+            throw new IllegalArgumentException("O proprietário do veículo é obrigatório.");
         }
-
-        if (this.cliente != null && this.cliente != cliente) {
-            throw new IllegalArgumentException(
-                    "O veículo já possui um proprietário."
-            );
+        if (this.cliente != null && !java.util.Objects.equals(this.cliente.getId(), cliente.getId())) {
+            throw new IllegalArgumentException("O veículo já possui um proprietário.");
         }
-
         this.cliente = cliente;
-
-        if (!cliente.getVeiculos().contains(this)) {
+        if (org.hibernate.Hibernate.isInitialized(cliente.getVeiculos()) && !cliente.getVeiculos().contains(this)) {
             cliente.getVeiculos().add(this);
         }
     }

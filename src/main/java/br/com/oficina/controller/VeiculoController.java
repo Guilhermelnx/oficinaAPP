@@ -49,6 +49,7 @@ public class VeiculoController {
 
     @FXML
     public void initialize() {
+        cmbCliente.setOnShowing(e -> carregarClientes());
         configurarComboCliente();
         configurarTabela();
         configurarBusca();
