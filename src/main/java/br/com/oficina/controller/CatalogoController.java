@@ -360,6 +360,10 @@ public class CatalogoController {
     private void atualizarEstadoBotoes() {
         if (btnExcluir != null) {
             btnExcluir.setDisable(itemSelecionado == null);
+
         }
+        if (rbPeca != null) rbPeca.setDisable(itemSelecionado != null);
+        if (rbServico != null) rbServico.setDisable(itemSelecionado != null);
+
     }
 }
