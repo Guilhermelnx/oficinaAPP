@@ -5,9 +5,9 @@ import br.com.oficina.model.Peca;
 import br.com.oficina.model.Servico;
 import java.util.List;
 
-public class ItemCatalogoDAO extends GenericDAO<ItemCatalogado, Long> {
+public class ItemCatalogadoDAO extends GenericDAO<ItemCatalogado, Long> {
 
-    public ItemCatalogoDAO() {
+    public ItemCatalogadoDAO() {
         super(ItemCatalogado.class);
     }
 
