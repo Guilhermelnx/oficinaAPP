@@ -5,6 +5,13 @@ import br.com.oficina.model.StatusOS;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
+import br.com.oficina.model.ItemOrdemServico;
+import br.com.oficina.model.Peca;
+import br.com.oficina.util.JPAUtil;
+import jakarta.persistence.EntityManager;
+import org.hibernate.Hibernate;
+
+
 
 public class OrdemServicoDAO extends GenericDAO<OrdemServico, Long> {
 
@@ -65,4 +72,40 @@ public class OrdemServicoDAO extends GenericDAO<OrdemServico, Long> {
                 .map(OrdemServico::calcularValorTotal)
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
     }
+
+    public List<OrdemServico> listarTodasComItens() {
+        return executarConsulta(em -> {
+            String jpql = """
+                SELECT DISTINCT os FROM OrdemServico os
+                LEFT JOIN FETCH os.itens
+                ORDER BY os.dataAbertura DESC
+                """;
+            return em.createQuery(jpql, OrdemServico.class).getResultList();
+        });
+    }
+
+    public OrdemServico salvarFinalizacao(OrdemServico os) {
+        EntityManager em = JPAUtil.getEntityManager();
+        try {
+            em.getTransaction().begin();
+            for (ItemOrdemServico item : os.getItens()) {
+                Object unproxied = Hibernate.unproxy(item.getItemCatalogado());
+                if (unproxied instanceof Peca peca) {
+                    em.merge(peca);
+                }
+            }
+            OrdemServico salva = em.merge(os);
+            em.getTransaction().commit();
+            return salva;
+        } catch (Exception e) {
+            if (em.getTransaction().isActive()) {
+                em.getTransaction().rollback();
+            }
+            throw e;
+        } finally {
+            em.close();
+        }
+    }
+
+
 }
