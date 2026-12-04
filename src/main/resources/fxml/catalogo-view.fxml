@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="br.com.oficina.controller.CatalogoController">
+
+    <padding>
+        <Insets top="16" right="16" bottom="16" left="16"/>
+    </padding>
+
+    <top>
+        <VBox spacing="12">
+            <padding>
+                <Insets bottom="12"/>
+            </padding>
+
+            <Label text="Catálogo de Peças e Serviços" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+            <HBox spacing="16" alignment="CENTER_LEFT">
+                <Label text="Tipo:"/>
+                <fx:define>
+                    <ToggleGroup fx:id="grupoTipo"/>
+                </fx:define>
+                <RadioButton fx:id="rbPeca" text="Peça" toggleGroup="$grupoTipo" selected="true"/>
+                <RadioButton fx:id="rbServico" text="Serviço" toggleGroup="$grupoTipo"/>
+            </HBox>
+
+            <GridPane hgap="10" vgap="10">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="125" prefWidth="140"/>
+                    <ColumnConstraints hgrow="ALWAYS" prefWidth="220"/>
+                    <ColumnConstraints minWidth="125" prefWidth="140"/>
+                    <ColumnConstraints hgrow="ALWAYS" prefWidth="220"/>
+                </columnConstraints>
+
+                <Label text="Descrição:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtDescricao"
+                           promptText="Ex.: Jogo de velas ou Retífica de cabeçote"
+                           GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                <Label text="Valor Unitário (R$):" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                <TextField fx:id="txtValorUnitario"
+                           promptText="Ex.: 120.00"
+                           GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+                <!-- Campos específicos de Peça -->
+                <Label fx:id="lblCodigoFabricante" text="Cód. Fabricante:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtCodigoFabricante"
+                           promptText="Opcional"
+                           GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <Label fx:id="lblQuantidadeEstoque" text="Estoque Inicial:" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+                <TextField fx:id="txtQuantidadeEstoque"
+                           promptText="Ex.: 10 (padrão 0)"
+                           GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+
+                <!-- Campos específicos de Serviço -->
+                <Label fx:id="lblTempoEstimado" text="Tempo Est. (h):" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtTempoEstimado"
+                           promptText="Ex.: 2.5 (opcional)"
+                           GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                <Label fx:id="lblGarantiaDias" text="Garantia (dias):" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+                <TextField fx:id="txtGarantiaDias"
+                           promptText="Ex.: 90 (padrão 90)"
+                           GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+            </GridPane>
+
+            <HBox spacing="10">
+                <Button fx:id="btnSalvar" text="Salvar" onAction="#salvarItem"/>
+                <Button fx:id="btnLimpar" text="Limpar" onAction="#limparFormulario"/>
+                <Button fx:id="btnExcluir" text="Excluir" onAction="#excluirItem"/>
+            </HBox>
+
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Filtrar por tipo:"/>
+                <ComboBox fx:id="cmbFiltroTipo" prefWidth="150"/>
+                <Label text="Buscar:"/>
+                <TextField fx:id="txtBusca"
+                           promptText="Filtrar por descrição ou código..."
+                           HBox.hgrow="ALWAYS"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <TableView fx:id="tblItens" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colId" text="ID" prefWidth="60"/>
+                <TableColumn fx:id="colTipo" text="Tipo" prefWidth="100"/>
+                <TableColumn fx:id="colDescricao" text="Descrição" prefWidth="240"/>
+                <TableColumn fx:id="colValor" text="Valor Unit. (R$)" prefWidth="130"/>
+                <TableColumn fx:id="colDetalhes" text="Estoque / Garantia" prefWidth="220"/>
+            </columns>
+        </TableView>
+    </center>
+
+</BorderPane>

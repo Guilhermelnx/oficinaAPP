@@ -210,7 +210,7 @@ GROUP BY os.status
 | :---- | :---- | :---- |
 | **Dev 1 — Arquitetura & Núcleo** | Configuração do projeto Maven (Java 21 \+ JavaFX \+ H2), `persistence.xml`, `JPAUtil`, `MainController` (navegação entre telas) e `Cliente` (Model \+ DAO \+ View \+ Controller). | Projeto base compilando \+ CRUD de `Cliente` funcionando. |
 | **Dev 2 — Veículos & Histórico** | Entidade `Veiculo` (relacionamento `1:N` com `Cliente`), `VeiculoDAO`, tela `veiculo-view.fxml` e filtro de histórico de OS por placa. | CRUD de `Veiculo` vinculado ao `Cliente` \+ consulta JPQL de histórico. |
-| **Dev 3 — Catálogo (POO / Herança)** | Hierarquia `ItemCatalogo`, `Peca` e `Servico` (`@Inheritance`), `ItemCatalogoDAO` e tela `catalogo-view.fxml` com `TableView` e filtros. | CRUD polimórfico de Peças e Serviços \+ controle básico de estoque. |
+| **Dev 3 — Catálogo (POO / Herança)** | Hierarquia `ItemCatalogo`, `Peca` e `Servico` (`@Inheritance`), `ItemCatalogadoDAO` e tela `catalogo-view.fxml` com `TableView` e filtros. | CRUD polimórfico de Peças e Serviços \+ controle básico de estoque. |
 | **Dev 4 — Orçamento / OS & Relatórios** | Entidades `OrdemServico`, `ItemOrdemServico` e `StatusOS`, `OrdemServicoDAO`, tela `os-view.fxml`, geração de recibo imprimível (`ReciboUtil`) e pacote Uber JAR final. | Fluxo completo Orçamento $\rightarrow$ OS \+ Recibo \+ `.jar` executável. |
 
 ---

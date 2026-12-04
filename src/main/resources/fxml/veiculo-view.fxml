@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="br.com.oficina.controller.VeiculoController">
+
+    <padding>
+        <Insets top="16" right="16" bottom="16" left="16"/>
+    </padding>
+
+    <top>
+        <VBox spacing="12">
+            <padding>
+                <Insets bottom="12"/>
+            </padding>
+
+            <Label text="Cadastro de Veículos" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+            <GridPane hgap="10" vgap="10">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="95" prefWidth="110"/>
+                    <ColumnConstraints hgrow="ALWAYS" prefWidth="220"/>
+                    <ColumnConstraints minWidth="75" prefWidth="90"/>
+                    <ColumnConstraints hgrow="ALWAYS" prefWidth="220"/>
+                </columnConstraints>
+
+                <Label text="Cliente:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cmbCliente"
+                          promptText="Selecione o proprietário"
+                          maxWidth="Infinity"
+                          GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                <Label text="Placa:" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                <TextField fx:id="txtPlaca"
+                           promptText="ABC1D23 ou ABC1234"
+                           GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+                <Label text="Marca:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtMarca"
+                           promptText="Ex.: Fiat, Volkswagen, Chevrolet"
+                           GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <Label text="Modelo:" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+                <TextField fx:id="txtModelo"
+                           promptText="Ex.: Gol 1.0, Strada"
+                           GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+
+                <Label text="Ano:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtAno"
+                           promptText="Ex.: 2020 (opcional)"
+                           GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <HBox spacing="10">
+                <Button fx:id="btnSalvar" text="Salvar" onAction="#salvarVeiculo"/>
+                <Button fx:id="btnLimpar" text="Limpar" onAction="#limparFormulario"/>
+                <Button fx:id="btnExcluir" text="Excluir" onAction="#excluirVeiculo"/>
+            </HBox>
+
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Buscar:"/>
+                <TextField fx:id="txtBusca"
+                           promptText="Filtrar por placa, modelo, marca ou cliente..."
+                           HBox.hgrow="ALWAYS"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <TableView fx:id="tblVeiculos" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colId" text="ID" prefWidth="60"/>
+                <TableColumn fx:id="colPlaca" text="Placa" prefWidth="110"/>
+                <TableColumn fx:id="colMarca" text="Marca" prefWidth="140"/>
+                <TableColumn fx:id="colModelo" text="Modelo" prefWidth="170"/>
+                <TableColumn fx:id="colAno" text="Ano" prefWidth="80"/>
+                <TableColumn fx:id="colCliente" text="Cliente" prefWidth="200"/>
+            </columns>
+        </TableView>
+    </center>
+
+</BorderPane>
