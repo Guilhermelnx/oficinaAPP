@@ -91,6 +91,7 @@
         <Button fx:id="btnAprovar" text="Aprovar OS" onAction="#aprovarOrdem" disable="true"/>
         <Button fx:id="btnFinalizar" text="Finalizar e Baixar Estoque" onAction="#finalizarOrdem" disable="true"/>
         <Button fx:id="btnCancelar" text="Cancelar OS" onAction="#cancelarOrdem" disable="true"/>
+        <Button fx:id="btnGerarRecibo" text="Gerar Recibo (.txt)" onAction="#gerarRecibo" disable="true"/>
         <Region HBox.hgrow="ALWAYS"/>
         <Button text="Nova OS / Limpar" onAction="#limparFormulario"/>
         <Button fx:id="btnExcluir" text="Excluir" onAction="#excluirOrdem" disable="true"/>
@@ -98,11 +99,14 @@
 
     <Separator/>
 
-    <!-- Histórico e Busca -->
-    <HBox spacing="8" alignment="CENTER_LEFT">
+    <!-- Histórico, Busca e Faturamento -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
         <Label text="Histórico:"/>
         <TextField fx:id="txtBusca" promptText="Buscar OS por placa ou nome do cliente..."
                    HBox.hgrow="ALWAYS"/>
+        <Label text="Faturamento Finalizado:"/>
+        <Label fx:id="lblFaturamentoTotal" text="R$ 0,00"
+               style="-fx-font-weight: bold; -fx-text-fill: #0f766e;"/>
     </HBox>
 
     <TableView fx:id="tblOrdens" VBox.vgrow="ALWAYS" prefHeight="170">

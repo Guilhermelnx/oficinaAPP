@@ -10,6 +10,7 @@ import br.com.oficina.model.Peca;
 import br.com.oficina.model.StatusOS;
 import br.com.oficina.model.Veiculo;
 import br.com.oficina.util.AlertaUtil;
+import br.com.oficina.util.ReciboUtil;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
@@ -21,8 +22,10 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.stage.FileChooser;
 import javafx.util.StringConverter;
 
+import java.io.File;
 import java.math.BigDecimal;
 import java.text.NumberFormat;
 import java.time.format.DateTimeFormatter;
@@ -55,9 +58,11 @@ public class OrdemServicoController {
     @FXML private Button btnAprovar;
     @FXML private Button btnFinalizar;
     @FXML private Button btnCancelar;
+    @FXML private Button btnGerarRecibo;
     @FXML private Button btnExcluir;
 
     @FXML private TextField txtBusca;
+    @FXML private Label lblFaturamentoTotal;
     @FXML private TableView<OrdemServico> tblOrdens;
     @FXML private TableColumn<OrdemServico, Long> colOsId;
     @FXML private TableColumn<OrdemServico, String> colOsData;
@@ -185,6 +190,7 @@ public class OrdemServicoController {
         } else {
             ordensObs.setAll(ordemServicoDAO.buscarHistoricoPorPlacaOuCliente(filtro));
         }
+        atualizarFaturamento();
     }
 
     private void carregarOrdemNoFormulario(OrdemServico os) {
@@ -321,6 +327,32 @@ public class OrdemServicoController {
     }
 
     @FXML
+    private void gerarRecibo() {
+        if (osAtual == null || osAtual.getId() == null) {
+            AlertaUtil.exibirAviso("Atenção", "Salve a ordem de serviço antes de gerar o comprovante.");
+            return;
+        }
+
+        FileChooser chooser = new FileChooser();
+        chooser.setTitle("Salvar Comprovante da Ordem de Serviço");
+        String prefixo = (osAtual.getStatus() == StatusOS.FINALIZADO) ? "recibo_os_" : "orcamento_os_";
+        chooser.setInitialFileName(prefixo + osAtual.getId() + ".txt");
+        chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Arquivo de Texto (*.txt)", "*.txt"));
+
+        File arquivo = chooser.showSaveDialog(tblOrdens.getScene().getWindow());
+        if (arquivo == null) {
+            return;
+        }
+
+        try {
+            ReciboUtil.exportarParaArquivo(osAtual, arquivo.toPath());
+            AlertaUtil.exibirSucesso("Comprovante gerado", "Arquivo salvo em:\n" + arquivo.getAbsolutePath());
+        } catch (Exception e) {
+            AlertaUtil.exibirErro("Erro ao exportar", "Não foi possível salvar o arquivo: " + e.getMessage());
+        }
+    }
+
+    @FXML
     private void excluirOrdem() {
         if (osAtual == null || osAtual.getId() == null) {
             return;
@@ -378,7 +410,20 @@ public class OrdemServicoController {
         btnAprovar.setDisable(!ehOrcamento || osAtual.getItens().isEmpty());
         btnFinalizar.setDisable(!emExecucao);
         btnCancelar.setDisable(!persistida || status == StatusOS.FINALIZADO || status == StatusOS.CANCELADO);
+        if (btnGerarRecibo != null) {
+            btnGerarRecibo.setDisable(!persistida || osAtual.getItens().isEmpty());
+        }
         btnExcluir.setDisable(!persistida);
+    }
+
+    private void atualizarFaturamento() {
+        if (lblFaturamentoTotal != null) {
+            BigDecimal faturamento = ordemServicoDAO.listarTodasComItens().stream()
+                    .filter(os -> os.getStatus() == StatusOS.FINALIZADO)
+                    .map(OrdemServico::calcularValorTotal)
+                    .reduce(BigDecimal.ZERO, BigDecimal::add);
+            lblFaturamentoTotal.setText(moedaBR.format(faturamento));
+        }
     }
 
     private int parseQuantidade(String texto) {
