@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="br.com.oficina.controller.MainController"
+            prefWidth="1024.0" prefHeight="680.0">
+
+    <top>
+        <HBox spacing="10" alignment="CENTER_LEFT" style="-fx-background-color: #1e293b;">
+            <padding>
+                <Insets top="12" right="16" bottom="12" left="16"/>
+            </padding>
+            <Label text="Oficina Mecânica"
+                   style="-fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold;"/>
+            <Separator orientation="VERTICAL"/>
+            <Button fx:id="btnClientes" text="Clientes" onAction="#abrirClientes"/>
+            <Button fx:id="btnVeiculos" text="Veículos" onAction="#abrirVeiculos"/>
+            <Button fx:id="btnCatalogo" text="Peças &amp; Serviços" onAction="#abrirCatalogo"/>
+            <Button fx:id="btnOrdens" text="Orçamentos / OS" onAction="#abrirOrdensServico"/>
+        </HBox>
+    </top>
+
+    <center>
+        <StackPane fx:id="areaConteudo">
+            <padding>
+                <Insets top="16" right="16" bottom="16" left="16"/>
+            </padding>
+            <Label text="Selecione um módulo no menu superior para começar."
+                   style="-fx-text-fill: #475569; -fx-font-size: 14px;"/>
+        </StackPane>
+    </center>
+
+</BorderPane>

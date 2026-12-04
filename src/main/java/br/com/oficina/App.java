@@ -1,17 +1,20 @@
 package br.com.oficina;
 
+import br.com.oficina.util.AlertaUtil;
 import br.com.oficina.util.JPAUtil;
 import jakarta.persistence.EntityManager;
 import javafx.application.Application;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
+
+import java.io.IOException;
 
 public class App extends Application {
 
     @Override
     public void init() {
-        // Inicia o Hibernate e valida/cria as tabelas no H2 antes da tela abrir
         try (EntityManager em = JPAUtil.getEntityManager()) {
             System.out.println("Banco H2 conectado e tabelas verificadas!");
         }
@@ -19,16 +22,23 @@ public class App extends Application {
 
     @Override
     public void start(Stage stage) {
-        // Janela temporária de teste até você carregar o FXML principal
-        Scene scene = new Scene(new Pane(), 800, 600);
-        stage.setTitle("Sistema Oficina - Teste de Conexão");
-        stage.setScene(scene);
-        stage.show();
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/main-view.fxml"));
+            Parent root = loader.load();
+            Scene scene = new Scene(root, 1024, 680);
+            stage.setTitle("Sistema de Gestão — Oficina Mecânica");
+            stage.setScene(scene);
+            stage.show();
+        } catch (IOException e) {
+            AlertaUtil.exibirErro(
+                    "Erro de inicialização",
+                    "Falha ao carregar a tela principal: " + e.getMessage()
+            );
+        }
     }
 
     @Override
     public void stop() {
-        // Encerra o banco H2 com segurança ao fechar a janela
         JPAUtil.fechar();
     }
 
